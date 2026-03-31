@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    font-weight: bold;
+    background: linear-gradient(135deg,#000,#ff4da6);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+.box {
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 25px;
+    border: 2px solid #ff4da6;
+    max-width: 85%;
+    font-size: 22px;
+}
+
+h1 {
+    font-size: 36px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 14px 22px;
+    font-size: 18px;
+    border-radius: 15px;
+    border: none;
+    background: #ff4da6;
+    color: white;
+}
+
+/* 💖 หัวใจลอยใหญ่ */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: pink;
+    font-size: 40px;
+    animation: floatUp 5s linear forwards;
+    opacity: 0.9;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 เพลง -->
+<iframe id="player" width="0" height="0" src="" allow="autoplay"></iframe>
+
+<!-- 💖 หน้า 1 -->
+<div class="page active" id="page1">
+<div class="box">
+<h1>สุขสันต์วันครบรอบ 1 ปี 💖</h1>
+<p>รักมั้ย รักมากๆเลยมั้ย</p>
+
+<button onclick="startMusic(); nextPage(2)">รักมาก</button>
+<button id="noBtn" onclick="shrinkNo()">ไม่</button>
+</div>
+</div>
+
+<!-- 💖 หน้า 2 -->
+<div class="page" id="page2">
+<div class="box">
+<p>เธอจะมีกิ๊กมั้ย</p>
+<button onclick="nextPage(3)">ไม่มีค่ะรักมากรักพี่เกมสุดหล่อ</button>
+</div>
+</div>
+
+<!-- 💖 หน้า 3 -->
+<div class="page" id="page3">
+<div class="box">
+<p>
+ขอบคุณเธอมากๆเลยนะ ที่อยู่ด้วยกันมาจนครบ 1ปีแล้ว 
+เค้ารักเธอมากขึ้นทุกวันเลยนะทุกครั้งที่ไม่เข้าใจกันก้จะ
+นึกถึงตอนวันแรกที่รักกันเตม๋อ วันแรกที่ชอบเธอ ก้นั้นแหละ
+เค้ารักเธอมากกกก มากที่สุดไอเลิฟยูสุดๆเลย แล้วก้เกิดมา
+ตั้งชีวิตพึ่งเคยเจอคนอะไรมันน่ารักมันน่าหมั้นเขี้ยว
+น่าหยิกแก้มได้ทุกวันแบบนี้้ หน้าตาก้น่ารักแล้วนิสัยก้น่ารัก 
+ทำอะไรก้น่ารักน่าเอ็นดูไปหมด เหมือนแมวมูย่าปาป่า ตลอดเวลา 
+บอกตรงเลยเค้าขอบคุณเธอมากกกที่อยู่ด้วยกันมาครบ1ปี 
+รักมากมากขึ้นทุกวันไม่เคยลดลงเลยนะ ขอให้อยู่ด้วยกันรักกันไปนานๆมากกว่านี้เลยนะะะ
+ สุขสันต์ครบรอบ1ปีนะคะะ
+</p>
+</p>
+
+<button onclick="nextPage(4)">กดข้อความนี้เมื่ออ่านจบแล้ว</button>
+</div>
+</div>
+
+<!-- 💖 หน้า 4 -->
+<div class="page" id="page4">
+<div class="box">
+<p>
+รักมากเลยนะ อยู่ด้วยกันไปนานๆเลยนะ 
+เค้าตั้งใจทำมาให้เธอเลยไม่รู้เธอจะชอบมั้ย 
+แล้วก้ไม่รู้ด้วยว่ามันจะดีมั้ยเพราะพึ่งหัดทำมาให้เธอ
+แล้วก้ขอโทดที่ตอบแชทช้านะะมาทำอันนี้ให้แล้วก้ไม่ได้บอก
+ เซอร์ไพรส์ไงตึงป่าวล้า นั้นแหละละล รักมากก 
+ผ่านปี1แล้ว ปีสอง ปีสาม ปีสี ไปด้วยกันเลยนะ อยู่กับเค้าไปนานๆเลยนะะ
+ ไม่เคยลดลงเลยความรักก
+</p>
+
+<a href="https://youtu.be/TmBa0jVIfBg?si=WB5ySUUqARSAhTCW" target="_blank">
+ฟังเพลงนี้นะ 🎶
+</a>
+</div>
+</div>
+
+<script>
+// 🎶 เพลง
+function startMusic(){
+    document.getElementById("player").src =
+    "https://www.youtube.com/embed/YOUTUBE_ID?autoplay=1&loop=1&playlist=YOUTUBE_ID";
+}
+
+// 🔄 เปลี่ยนหน้า
+function nextPage(n){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById("page"+n).classList.add("active");
+}
+
+// ❌ ปุ่มไม่
+let size = 18;
+function shrinkNo(){
+    size -= 3;
+    document.getElementById("noBtn").style.fontSize = size+"px";
+    if(size < 5){
+        document.getElementById("noBtn").style.display="none";
+    }
+}
+
+// 💖 หัวใจลอยใหญ่
+setInterval(()=>{
+    let h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left = Math.random()*100 + "%";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),5000);
+},500);
+</script>
+
+</body>
+</html>
